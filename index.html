@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield | Futuristic Cyber Security</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* ========= GLOBAL STYLES ========= */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a0a;
+      color: #f8f9fa;
+      overflow-x: hidden;
+    }
+html,body{
+    overflow-x: hidden;
+}
+    .navbar {
+      background: rgba(0, 0, 0, 0.9);
+      transition: background 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: #00f3ff !important;
+      letter-spacing: 1px;
+    }
+    .nav-link {
+      color: #f8f9fa !important;
+      transition: color 0.3s;
+    }
+    .nav-link:hover {
+      color: #00f3ff !important;
+    }
+
+    /* ========= HERO ========= */
+    header.hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at center, #001018, #000000);
+      overflow: hidden;
+    }
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .glitch {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #fff;
+      position: relative;
+      animation: glitch 1s infinite;
+      text-transform: uppercase;
+    }
+    @keyframes glitch {
+      0% { text-shadow: 2px 2px #00f3ff, -2px -2px #ff00c1; }
+      50% { text-shadow: -2px -2px #00f3ff, 2px 2px #ff00c1; }
+      100% { text-shadow: 2px -2px #00f3ff, -2px 2px #ff00c1; }
+    }
+    .lead {
+      font-size: 1.25rem;
+      margin-top: 1rem;
+      color: #ccc;
+    }
+
+    /* ========= SERVICES ========= */
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .glass:hover {
+      transform: translateY(-10px);
+      animation: glitch 0.3s;
+    }
+    .glass i {
+      color: #00f3ff;
+      margin-bottom: 10px;
+    }
+/* Tech Grid */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.tech-item {
+    background: var(--card-bg);
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.tech-item:hover {
+    background: rgba(0, 255, 255, 0.1);
+    transform: translateY(-5px);
+}
+
+.tech-item i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Services Section */
+.services-section {
+    background: rgba(15, 15, 15, 0.8);
+}
+
+.service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    padding: 30px;
+    height: 100%;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+    transform: rotate(45deg);
+    transition: all 0.5s ease;
+    opacity: 0;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+}
+
+.service-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+    /* ========= COUNTERS ========= */
+    .counter {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #00f3ff;
+    }
+
+    /* ========= FOOTER ========= */
+    footer {
+      background: rgba(0, 0, 0, 0.9);
+      padding: 30px 0;
+      text-align: center;
+    }
+    footer a {
+      color: #00f3ff;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    footer a:hover {
+      color: #ff00c1;
+    }
+
+    /* ========= RESPONSIVE ========= */
+    @media (max-width: 450px) {
+      .glitch {
+        font-size: 2rem;
+      }
+      .lead {
+        font-size: 1rem;
+      }
+      .counter {
+        font-size: 1.5rem;
+      }
+       .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .tech-item {
+        padding: 20px;
+    }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========= NAVBAR ========= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">CyberShield</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="stats.html">Stats</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- ========= HERO ========= -->
+  <header class="hero">
+    <div id="particles-js"></div>
+    <div class="hero-content" data-aos="zoom-in">
+      <h1 class="glitch">CyberShield Security</h1>
+      <p class="lead">Protecting Your Digital World with Futuristic Tech</p>
+      <a href="#services" class="btn btn-info mt-3">Explore Services</a>
+    </div>
+  </header>
+
+  <!-- ========= SERVICES ========= -->
+  <section id="services" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4" data-aos="fade-up">Our Services</h2>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-right">
+          <div class="glass p-4 text-center">
+            <i class="fas fa-shield-halved fa-2x"></i>
+            <h4 class="mt-3">Threat Detection</h4>
+            <p>AI-powered systems to detect and eliminate cyber threats before they harm you.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="glass p-4 text-center">
+            <i class="fas fa-lock fa-2x"></i>
+            <h4 class="mt-3">Data Encryption</h4>
+            <p>End-to-end encryption ensuring your data remains private and secure.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-left">
+          <div class="glass p-4 text-center">
+            <i class="fas fa-user-shield fa-2x"></i>
+            <h4 class="mt-3">Identity Protection</h4>
+            <p>Advanced monitoring to keep your digital identity safe from fraud.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+    <section id="services" class="services-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">
+                <span class="glitch" data-text="SERVICES">SERVICES</span>
+            </h2>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bomb"></i>
+                        </div>
+                        <h3>Quantum Shredding</h3>
+                        <p>Complete atomic-level data destruction using quantum entanglement protocols</p>
+                        <ul class="feature-list">
+                            <li>256-bit encryption breaking</li>
+                            <li>Molecular disintegration</li>
+                            <li>Zero recovery possibility</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Neural Archiving</h3>
+                        <p>AI-powered archival systems with predictive retrieval capabilities</p>
+                        <ul class="feature-list">
+                            <li>Holographic storage</li>
+                            <li>Instant neural search</li>
+                            <li>1000-year lifespan</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="flip-left" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Blockchain Certification</h3>
+                        <p>Immutable proof of destruction on distributed ledger technology</p>
+                        <ul class="feature-list">
+                            <li>Smart contract verification</li>
+                            <li>Tamper-proof records</li>
+                            <li>Global compliance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- ========= ABOUT ========= -->
+  <section id="about" class="py-5 bg-dark">
+    <div class="container" data-aos="fade-up">
+      <h2 class="text-center mb-4">About Us</h2>
+      <p class="text-center">CyberShield is a futuristic cyber security company providing next-gen digital protection. Our mission is to keep individuals and organizations safe in the ever-changing digital landscape with AI-driven solutions.</p>
+    </div>
+  </section>
+
+  <!-- ========= STATS ========= -->
+  <section id="stats" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4" data-aos="fade-up">Our Impact</h2>
+      <div class="row text-center">
+        <div class="col-md-3" data-aos="zoom-in">
+          <div class="counter" data-target="5000">0</div>
+          <p>Threats Neutralized</p>
+        </div>
+        <div class="col-md-3" data-aos="zoom-in">
+          <div class="counter" data-target="1200">0</div>
+          <p>Clients Protected</p>
+        </div>
+        <div class="col-md-3" data-aos="zoom-in">
+          <div class="counter" data-target="300">0</div>
+          <p>Experts Onboard</p>
+        </div>
+        <div class="col-md-3" data-aos="zoom-in">
+          <div class="counter" data-target="99">0</div>
+          <p>% Success Rate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Stack Section -->
+    <section id="tech" class="tech-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">
+                <span class="glitch" data-text="TECH ARSENAL">TECH ARSENAL</span>
+            </h2>
+            <div class="tech-grid">
+                <div class="tech-item" data-aos="flip-up" data-aos-delay="100">
+                    <i class="fas fa-atom"></i>
+                    <span>Quantum Computing</span>
+                </div>
+                <div class="tech-item" data-aos="flip-up" data-aos-delay="200">
+                    <i class="fas fa-brain"></i>
+                    <span>Neural Networks</span>
+                </div>
+                <div class="tech-item" data-aos="flip-up" data-aos-delay="300">
+                    <i class="fas fa-cubes"></i>
+                    <span>Blockchain</span>
+                </div>
+                <div class="tech-item" data-aos="flip-up" data-aos-delay="400">
+                    <i class="fas fa-dna"></i>
+                    <span>DNA Storage</span>
+                </div>
+                <div class="tech-item" data-aos="flip-up" data-aos-delay="500">
+                    <i class="fas fa-satellite"></i>
+                    <span>Satellite Link</span>
+                </div>
+                <div class="tech-item" data-aos="flip-up" data-aos-delay="600">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Automation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- ========= CONTACT ========= -->
+  <section id="contact" class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="text-center mb-4" data-aos="fade-up">Contact Us</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-8" data-aos="fade-up">
+          <form id="contactForm" class="glass p-4">
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-info w-100">Send Message</button>
+            <p id="formMsg" class="mt-3 text-center"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FOOTER ========= -->
+  <footer>
+    <p>&copy; 2025 CyberShield. All Rights Reserved.</p>
+    <div>
+      <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+      <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+      <a href="#"><i class="fab fa-github fa-lg"></i></a>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+  <script>
+    // AOS init
+    AOS.init();
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Counters
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      counter.innerText = '0';
+      const updateCounter = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / 200;
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCounter, 10);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCounter();
+    });
+
+    // Particles config
+    particlesJS("particles-js", {
+      "particles": {
+        "number": {"value": 100},
+        "size": {"value": 3},
+        "move": {"speed": 1}
+      }
+    });
+
+    // Contact form fake submission
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("formMsg").innerText = "✅ Message Sent Successfully!";
+      this.reset();
+    });
+
+    // Mobile menu close on link click
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        if (navbarCollapse.classList.contains('show')) {
+          const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+          bsCollapse.hide();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
